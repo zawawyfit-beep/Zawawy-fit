@@ -1,3 +1,4 @@
+
 name: Build Zawawy Fit for Windows
 
 on:
@@ -41,13 +42,13 @@ jobs:
         run: |
           Set-Location $env:PROJECT_DIR
           pyinstaller --noconfirm --clean --onefile --windowed --name ZawawyFit app.py
-          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\dist" | Out-Null
-          Copy-Item "dist\ZawawyFit.exe" "$env:GITHUB_WORKSPACE\dist\ZawawyFit.exe"
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\release" | Out-Null
+          Copy-Item "dist\ZawawyFit.exe" "$env:GITHUB_WORKSPACE\release\ZawawyFit.exe"
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: ZawawyFit-Windows10-11
-          path: dist/ZawawyFit.exe
+          path: release/ZawawyFit.exe
           if-no-files-found: error
           retention-days: 14
